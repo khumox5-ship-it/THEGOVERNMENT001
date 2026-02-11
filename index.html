@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE GOVERNMENT | ARCHITECT 001</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --main: #000000;
+            --accent: #ff0000; 
+        }
+
+        * { cursor: crosshair; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--main);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+            z-index: 10;
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 900px;
+            padding: 100px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            border-left: 15px solid var(--main);
+            padding-left: 30px;
+            margin-bottom: 100px;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            line-height: 0.8;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+
+        .tagline {
+            font-weight: bold;
+            margin-top: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 1rem;
+            background: var(--main);
+            color: var(--bg);
+            display: inline-block;
+            padding: 5px 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .manifesto {
+            font-size: 1.2rem;
+            line-height: 1.2;
+            margin-bottom: 100px;
+            text-align: justify;
+            max-width: 700px;
+            border-right: 1px solid #ddd;
+            padding-right: 20px;
+        }
+
+        .laws-container {
+            margin-bottom: 100px;
+        }
+
+        .law-item {
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+            padding: 20px;
+            border-left: 1px solid #eee;
+        }
+
+        .law-item:hover {
+            background: var(--main);
+            color: var(--bg);
+            transform: translateX(10px);
+            border-left: 1px solid var(--main);
+        }
+
+        .law-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: block;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .law-desc {
+            font-size: 1rem;
+            display: block;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        .footer {
+            margin-top: 50px;
+            border-top: 2px solid var(--main);
+            padding-top: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .secret-u {
+            background: #000;
+            color: #fff;
+            padding: 2px 8px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .secret-u:hover {
+            background: var(--accent);
+            cursor: pointer;
+        }
+
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.98);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .reg-box {
+            width: 90%;
+            max-width: 600px;
+            border: 5px solid #000;
+            padding: 50px;
+            background: #fff;
+        }
+
+        input {
+            width: 100%;
+            border: none;
+            border-bottom: 3px solid #000;
+            padding: 15px 0;
+            font-family: inherit;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            outline: none;
+            margin: 30px 0;
+        }
+
+        .btn {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            font-family: inherit;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-right: 10px;
+        }
+
+        #credentials {
+            display: none;
+            margin-top: 20px;
+            padding: 30px;
+            background: #000;
+            color: #fff;
+        }
+
+        .key-text { font-size: 2rem; font-weight: 900; color: var(--accent); letter-spacing: 2px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>THE<br>GOVERNMENT</h1>
+            <div class="tagline">DESIGN THE EXIT</div>
+        </header>
+
+        <section>
+            <h2>The Manifesto</h2>
+            <div class="manifesto">
+                design the exit is a philosophical framework born from the necessity to escape the digital flatline and the hollow cycles of modern industry culture it originated as a sovereign directive for those who refuse to be defined by the disposable nature of short-form algorithms and the pressure to perform for a temporary crowd it represents the intentional architecture of one's own liberation by building monuments instead of moments and choosing the gallery over the gutter it is the realization that the current system is a trap and that the only way to truly survive with aura intact is to engineer a pathway out into a space of intellectual honesty and permanent creative sovereignty
+            </div>
+        </section>
+
+        <section class="laws-container">
+            <h2>The Sovereignty Laws</h2>
+            
+            <div class="law-item">
+                <span class="law-title">01 HIGH CONTRAST</span>
+                <span class="law-desc">We occupy the Gully and the Gallery simultaneously. If the work does not reflect both the dirt of the street and the polish of the institution, it is incomplete. We do not choose sides; we dominate the spectrum.</span>
+            </div>
+
+            <div class="law-item">
+                <span class="law-title">02 THE ARTIFACT STANDARD</span>
+                <span class="law-desc">We do not produce content; we build artifacts. If the creation is designed to be scrolled past, muted, or deleted, it does not meet the Government standard. We build for the archive and the museum, not the feed.</span>
+            </div>
+
+            <div class="law-item">
+                <span class="law-title">03 INTELLECTUAL HONESTY</span>
+                <span class="law-desc">Proof of life is found in the Paragraph. We reject the shallow and the performative. We lead with logic and back it with rhythm. Every Architect must be able to explain the "Why" behind the "How."</span>
+            </div>
+
+            <div class="law-item">
+                <span class="law-title">04 DISCREET AUTHORITY</span>
+                <span class="law-desc">We do not beg for attention or chase the algorithm. The Government moves in silence, allowing the precision of the detail to announce our arrival. High aura is earned through excellence, not bought through noise.</span>
+            </div>
+
+            <div class="law-item">
+                <span class="law-title">05 THE LAW OF THE EXIT</span>
+                <span class="law-desc">Every action is a brick in the bridge. Every release is a bridge to the next world. If the move does not actively assist in the departure from the average, the move is a failure. Design your own escape; engineering the exit is the only work that matters.</span>
+            </div>
+        </section>
+
+        <div class="footer">
+            ID: <span class="secret-u" onclick="openReg()">[u]</span> ARCHITECT 001
+        </div>
+    </div>
+
+    <div id="overlay">
+        <div class="reg-box">
+            <h2>PERSONNEL ID CHECK</h2>
+            <div id="form-content">
+                <p>IDENTIFY YOURSELF, ARCHITECT. ENTER YOUR NAME TO ENCRYPT YOUR UNIQUE KEY.</p>
+                <input type="text" id="nameInput" placeholder="FULL NAME" autocomplete="off">
+                <button class="btn" onclick="generateKey()">GENERATE CREDENTIALS</button>
+                <button class="btn" style="background:none; color:#000; border:1px solid #000;" onclick="closeReg()">ABORT</button>
+            </div>
+            <div id="credentials">
+                <p style="font-size:0.8rem; letter-spacing:2px;">UNIQUE VAULT KEY GENERATED:</p>
+                <div class="key-text" id="keyOutput"></div>
+                <p style="font-size:0.8rem; margin-top:20px; opacity:0.7;">
+                    DOCUMENT THIS KEY IMMEDIATELY. <br>
+                    THIS SERIAL IS YOUR PERMANENT SIGNATURE WITHIN THE GOVERNMENT DATABASE.
+                </p>
+                <button class="btn" style="background:var(--accent); margin-top:20px;" onclick="closeReg()">FINALIZE EXIT</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openReg() { document.getElementById('overlay').style.display = 'flex'; }
+        function closeReg() { document.getElementById('overlay').style.display = 'none'; }
+
+        function generateKey() {
+            const name = document.getElementById('nameInput').value.trim();
+            if(name.length < 3) return alert("NAME REQUIRED FOR SOVEREIGN IDENTIFICATION.");
+            
+            const namePart = name.substring(0,3).toUpperCase();
+            const timePart = Date.now().toString().slice(-4);
+            const randomPart = Math.random().toString(16).slice(2,5).toUpperCase();
+            
+            document.getElementById('keyOutput').innerText = `GOV-${namePart}-${timePart}-${randomPart}`;
+            document.getElementById('form-content').style.display = 'none';
+            document.getElementById('credentials').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
