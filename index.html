@@ -125,6 +125,9 @@
             padding-top: 30px;
             font-size: 1.2rem;
             font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 20px;
         }
 
         .secret-u {
@@ -138,6 +141,23 @@
         .secret-u:hover {
             background: var(--accent);
             cursor: pointer;
+        }
+
+        .vault-btn {
+            background: none;
+            border: 1px solid #000;
+            color: #000;
+            padding: 2px 10px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .vault-btn:hover {
+            background: #000;
+            color: #fff;
         }
 
         #overlay {
@@ -182,7 +202,7 @@
             margin-right: 10px;
         }
 
-        #credentials {
+        #credentials, #vault-granted {
             display: none;
             margin-top: 20px;
             padding: 30px;
@@ -191,6 +211,9 @@
         }
 
         .key-text { font-size: 2rem; font-weight: 900; color: var(--accent); letter-spacing: 2px; }
+        
+        .access-granted { color: #00ff00; animation: blink 0.5s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
 
     </style>
 </head>
@@ -240,45 +263,95 @@
 
         <div class="footer">
             ID: <span class="secret-u" onclick="openReg()">[u]</span> ARCHITECT 001
+            <button class="vault-btn" onclick="openVault()">Enter Vault</button>
         </div>
     </div>
 
     <div id="overlay">
-        <div class="reg-box">
-            <h2>PERSONNEL ID CHECK</h2>
-            <div id="form-content">
-                <p>IDENTIFY YOURSELF, ARCHITECT. ENTER YOUR NAME TO ENCRYPT YOUR UNIQUE KEY.</p>
-                <input type="text" id="nameInput" placeholder="FULL NAME" autocomplete="off">
-                <button class="btn" onclick="generateKey()">GENERATE CREDENTIALS</button>
-                <button class="btn" style="background:none; color:#000; border:1px solid #000;" onclick="closeReg()">ABORT</button>
+        <div class="reg-box" id="terminal-box">
             </div>
-            <div id="credentials">
-                <p style="font-size:0.8rem; letter-spacing:2px;">UNIQUE VAULT KEY GENERATED:</p>
-                <div class="key-text" id="keyOutput"></div>
-                <p style="font-size:0.8rem; margin-top:20px; opacity:0.7;">
-                    DOCUMENT THIS KEY IMMEDIATELY. <br>
-                    THIS SERIAL IS YOUR PERMANENT SIGNATURE WITHIN THE GOVERNMENT DATABASE.
-                </p>
-                <button class="btn" style="background:var(--accent); margin-top:20px;" onclick="closeReg()">FINALIZE EXIT</button>
-            </div>
-        </div>
     </div>
 
     <script>
-        function openReg() { document.getElementById('overlay').style.display = 'flex'; }
-        function closeReg() { document.getElementById('overlay').style.display = 'none'; }
+        const SECRET_SALT = 7; // The math behind the legitimacy
+
+        function openReg() {
+            const box = document.getElementById('terminal-box');
+            document.getElementById('overlay').style.display = 'flex';
+            box.innerHTML = `
+                <h2>PERSONNEL ID CHECK</h2>
+                <div id="form-content">
+                    <p>IDENTIFY YOURSELF, ARCHITECT. ENTER YOUR NAME TO ENCRYPT YOUR UNIQUE KEY.</p>
+                    <input type="text" id="nameInput" placeholder="FULL NAME" autocomplete="off">
+                    <button class="btn" onclick="generateKey()">GENERATE CREDENTIALS</button>
+                    <button class="btn" style="background:none; color:#000; border:1px solid #000;" onclick="closeTerminal()">ABORT</button>
+                </div>
+                <div id="credentials">
+                    <p style="font-size:0.8rem; letter-spacing:2px;">UNIQUE VAULT KEY GENERATED:</p>
+                    <div class="key-text" id="keyOutput"></div>
+                    <p style="font-size:0.8rem; margin-top:20px; opacity:0.7;">
+                        DOCUMENT THIS KEY IMMEDIATELY. SCREENSHOT REQUIRED FOR VERIFICATION.
+                    </p>
+                    <button class="btn" style="background:var(--accent); margin-top:20px;" onclick="closeTerminal()">FINALIZE EXIT</button>
+                </div>
+            `;
+        }
+
+        function openVault() {
+            const box = document.getElementById('terminal-box');
+            document.getElementById('overlay').style.display = 'flex';
+            box.innerHTML = `
+                <h2>VAULT SCANNER</h2>
+                <div id="vault-content">
+                    <p>SCANNING FOR ARCHITECT CREDENTIALS. ENTER KEY TO VALIDATE.</p>
+                    <input type="text" id="vaultInput" placeholder="ENTER GOV KEY" autocomplete="off">
+                    <button class="btn" onclick="validateKey()">SCAN ACCESS CODE</button>
+                    <button class="btn" style="background:none; color:#000; border:1px solid #000;" onclick="closeTerminal()">EXIT</button>
+                </div>
+                <div id="vault-granted">
+                    <h1 class="access-granted">ACCESS GRANTED</h1>
+                    <p>WELCOME BACK, ARCHITECT. REDIRECTING TO RESIDENCY ARCHIVE...</p>
+                </div>
+            `;
+        }
+
+        function closeTerminal() { document.getElementById('overlay').style.display = 'none'; }
 
         function generateKey() {
             const name = document.getElementById('nameInput').value.trim();
-            if(name.length < 3) return alert("NAME REQUIRED FOR SOVEREIGN IDENTIFICATION.");
+            if(name.length < 3) return alert("NAME REQUIRED.");
             
             const namePart = name.substring(0,3).toUpperCase();
-            const timePart = Date.now().toString().slice(-4);
-            const randomPart = Math.random().toString(16).slice(2,5).toUpperCase();
+            const random = Math.floor(1000 + Math.random() * 9000); 
+            // The Math: Sum digits of random number * SALT
+            const checkSum = random.toString().split('').reduce((a,b) => parseInt(a)+parseInt(b), 0) * SECRET_SALT;
             
-            document.getElementById('keyOutput').innerText = `GOV-${namePart}-${timePart}-${randomPart}`;
+            const finalKey = `GOV-${namePart}-${random}-${checkSum}`;
+            
+            document.getElementById('keyOutput').innerText = finalKey;
             document.getElementById('form-content').style.display = 'none';
             document.getElementById('credentials').style.display = 'block';
+        }
+
+        function validateKey() {
+            const input = document.getElementById('vaultInput').value.trim().toUpperCase();
+            const parts = input.split('-');
+            
+            if(parts.length !== 4 || parts[0] !== 'GOV') {
+                return alert("SECURITY BREACH: INVALID KEY FORMAT.");
+            }
+
+            const randomPart = parts[2];
+            const providedCheck = parseInt(parts[3]);
+            const calculatedCheck = randomPart.split('').reduce((a,b) => parseInt(a)+parseInt(b), 0) * SECRET_SALT;
+
+            if(providedCheck === calculatedCheck) {
+                document.getElementById('vault-content').style.display = 'none';
+                document.getElementById('vault-granted').style.display = 'block';
+                // You can add a window.location redirect here later
+            } else {
+                alert("ACCESS REJECTED: MATHEMATICAL VERIFICATION FAILED.");
+            }
         }
     </script>
 </body>
